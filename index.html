@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPY GAME PRO</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  font-size: 18px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  background: #38bdf8;
+  color: black;
+  margin-top: 10px;
+}
+
+.restart {
+  background: #f43f5e;
+  color: white;
+}
+
+#role {
+  font-size: 32px;
+  margin: 20px 0;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🕵️ SPY O'YINI</h1>
+  <div id="game">
+    <button onclick="startGame()">START</button>
+  </div>
+</div>
+
+<script>
+let roles = [];
+let current = 0;
+
+let words = [
+"Maktab","Restoran","Samolyot","Plyaj","Kasalxona","Kinoteatr","Bog‘","Ofis",
+"Supermarket","Avtobus","To‘y","Kutubxona","Futbol maydoni","Mehmonxona",
+"Politsiya","Bozor","Kafe","Metro","Bank","Aeroport","Sinf","Universitet",
+"Park","Sport zal","Do‘kon","Zavod","Laboratoriya","Uy","Oshxona"
+];
+
+function startGame() {
+  let randomWord = words[Math.floor(Math.random() * words.length)];
+
+  roles = [randomWord, randomWord, randomWord, "SPY"];
+  roles.sort(() => Math.random() - 0.5);
+
+  current = 0;
+  nextPlayer();
+}
+
+function nextPlayer() {
+  if (current >= roles.length) {
+    document.getElementById("game").innerHTML = `
+      <h2>🎮 O'yin boshlandi!</h2>
+      <button onclick="startGame()">🔄 Restart</button>
+    `;
+    return;
+  }
+
+  document.getElementById("game").innerHTML = `
+    <h2>${current + 1}-o'yinchi</h2>
+    <button onclick="showRole()">Rolni ko‘rish</button>
+    <button class="restart" onclick="startGame()">🔄 Restart</button>
+  `;
+}
+
+function showRole() {
+  document.getElementById("game").innerHTML = `
+    <div id="role">${roles[current]}</div>
+    <button onclick="hideRole()">Yopish</button>
+    <button class="restart" onclick="startGame()">🔄 Restart</button>
+  `;
+}
+
+function hideRole() {
+  current++;
+  nextPlayer();
+}
+</script>
+
+</body>
+</html>
